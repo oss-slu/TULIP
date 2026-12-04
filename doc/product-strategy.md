@@ -1,6 +1,6 @@
 # TULIP Product Strategy (Draft)
 
-## **8 October 2026**
+## **4 Dec. 2026**
 
 # **Summary**
 

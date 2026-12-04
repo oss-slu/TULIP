@@ -163,10 +163,13 @@ TULIP is designed to be a one-stop-shop for clients, providers, and administrato
 ## Iteration 2 (2nd Quarter Fall Semester)
 
 * Description
-  * Complete backend for Client View  
+  * Complete the Client View backend, including intake submission, validation, and secure database persistence.
   * Implement frontend for Staff/Admin View  
 * Success criteria  
-  * Connect intake form data to database and encrypt data in motion and at rest  
+  * Intake submissions are validated by a backend API and stored in the database.
+  * Sensitive intake data is encrypted in transit with HTTPS/TLS and protected at rest with database/storage encryption and application-level encryption for highly sensitive fields.
+  * Automated tests verify that encrypted fields are stored as ciphertext and can be safely decrypted by the backend.
+  * Encryption keys are stored outside source control and the database; plaintext sensitive data is not written to application logs.
   * Create wireframes and implement pages for MVP Staff/Admin View  
     * Account/profile  
     * Specified clinic submission queue  
@@ -175,7 +178,11 @@ TULIP is designed to be a one-stop-shop for clients, providers, and administrato
       * Checklist staff review workflow  
       * Conflict check on submission  
 * Key deliverables  
-  * Merged PR: intake form backend implementation; account information stored  
+  * Intake submission API and persistence
+    * Validate and store intake submissions with clinic and client associations
+    * Encrypt sensitive fields, including SSN, date of birth, contact details, and legal narratives
+    * Document encryption-key configuration, access, and rotation
+  * Merged PR: intake form backend implementation; account information stored
   * Merged PRs:  
     * One PR (as documentation) for each Staff/Admin page wireframe: Figma, Canva, or hand-drawn  
     * One PR for each Staff/Admin page UI: profile, queue, submission
@@ -183,29 +190,27 @@ TULIP is designed to be a one-stop-shop for clients, providers, and administrato
 ## Iteration 3 (1st Quarter Spring Semester)
 
 * Description
- * Build the operational workflows needed for law clinic staff to manage intake submissions from receipt through assignment. This milestone focuses on transforming TULIP from primarily an intake collection system into a complete intake management platform by implementing staff review tools, case routing, assignment workflows, permissions, and intake status tracking.
- * The goal is to deliver an end-to-end process where a client submits an intake form, clinic staff review the submission, perform intake checks, assign the matter, and track progress through a centralized dashboard. This directly advances the project's goals of standardization, reduced administrative burden, and improved intake consistency across clinics.
+ * Build the staff review foundation for managing intake submissions. This milestone focuses on backend services and a centralized review dashboard for intake status tracking and a standardized checklist so clinic staff can verify submissions consistently.
 * Success Criteria
  * Staff can review submitted intake requests from a centralized queue.
- * Intake records move through defined statuses (Received, Under Review, Awaiting Information, Assigned).
- * Clinic administrators can assign cases to specific clinics or personnel.
+ * Staff can filter and search intake submissions and view their details.
+ * Intake records move through the review statuses (Received, Under Review, Awaiting Information).
  * Intake reviewers can complete a standardized review checklist before assignment.
- * Role-based permissions restrict access based on user responsibilities.
- * All intake actions are logged and traceable.
- * A complete demonstration can be performed showing intake submission through case assignment without manual paper-based steps.
+ * Status changes are recorded automatically with timestamps.
+ * Staff review APIs require authenticated access and enforce clinic-level access boundaries.
 * Key Deliverables
+ * Review and Workflow APIs
+  * Retrieve and filter intake queues and individual submissions for authorized clinic staff
+  * Validate status transitions and persist status-change timestamps
+  * Save checklist results and internal review notes
  * Intake Review Dashboard
   * Centralized queue of submitted intake requests
   * Filtering and search capabilities
   * Intake detail view for staff review
   * Status indicators and priority visibility
  * Intake Status Workflow
-  * Received
-  * Under Review
-  * Awaiting Information
-  * Assigned
-  * Closed/Rejected
-  * Status changes recorded automatically
+  * Received, Under Review, and Awaiting Information statuses
+  * Automatic status-change recording
   * Timestamp tracking for workflow analytics
  * Staff Review Checklist
   * Implementation of the proposal's pre-appointment review workflow:
@@ -214,6 +219,22 @@ TULIP is designed to be a one-stop-shop for clients, providers, and administrato
    * Document receipt confirmation
    * Client identification verification
    * Internal notes/comments
+
+## Iteration 4 (2nd Quarter Spring Semester)
+* Description
+ * Complete the intake management backend and workflow by adding clinic routing and assignment, role-based permissions, and audit reporting. This milestone builds on the first-quarter review tools to support accountable case assignment and demonstrate an end-to-end process without paper-based steps.
+* Success Criteria
+ * Clinic administrators can assign cases to specific clinics or personnel and reassign them when needed.
+ * Intake records can transition to Assigned or Closed/Rejected when the corresponding workflow action is completed.
+ * Role-based permissions restrict access based on user responsibilities.
+ * Intake actions are logged and traceable.
+ * A complete demonstration can be performed showing intake submission through case assignment without manual paper-based steps.
+* Key Deliverables
+ * Assignment and Authorization APIs
+  * Assign and reassign intakes to clinics and authorized personnel
+  * Enforce administrator, clinic staff, and student reviewer permissions on backend operations and sensitive fields
+  * Record assignment and reassignment history
+  * Support the Assigned and Closed/Rejected workflow statuses
  * Clinic Routing & Assignment
   * Assign intake records to specific clinics
   * Reassign functionality
@@ -229,6 +250,7 @@ TULIP is designed to be a one-stop-shop for clients, providers, and administrato
   * Status-change history
   * Assignment history
   * Basic dashboard metrics for intake volume and processing times
+  * Prevent sensitive field values from being written to audit logs
 
 # **Technical Approach**
 

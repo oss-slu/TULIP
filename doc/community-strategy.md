@@ -1,8 +1,8 @@
-# Community Strategy (Draft)
+# Community Strategy
 
 **Version:** 0.1
 
-**Last Updated:** 8 October 2026
+**Last Updated:** 4 Dec. 2026
 
 ## Executive Summary (with help from GitHub Copilot)
 
